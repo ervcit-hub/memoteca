@@ -18,8 +18,7 @@ const ui = {
         listaPensamentos.innerHTML = ""
 
         try {
-            // const pensamentos = await api.buscarPensamentos()
-            const pensamentos = []
+            const pensamentos = await api.buscarPensamentos()
             if (pensamentos.length === 0){
                 listaPensamentos.innerHTML = `
                 <div class="mensagem-vazia">
