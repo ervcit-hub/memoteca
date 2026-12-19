@@ -15,6 +15,7 @@ const ui = {
 
     async renderizarPensamentos() {
         const listaPensamentos = document.getElementById('lista-pensamentos')
+        listaPensamentos.innerHTML = ""
 
         try {
             const pensamentos = await api.buscarPensamentos()

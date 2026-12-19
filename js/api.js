@@ -60,7 +60,7 @@ const api = {
             alert('Erro ao excluir um pensamento')
             throw error
         }
-    },
+    }
 }
 
 
