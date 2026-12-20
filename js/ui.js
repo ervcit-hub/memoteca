@@ -15,10 +15,21 @@ const ui = {
 
     async renderizarPensamentos() {
         const listaPensamentos = document.getElementById('lista-pensamentos')
+        listaPensamentos.innerHTML = ""
 
         try {
             const pensamentos = await api.buscarPensamentos()
-            pensamentos.forEach(ui.adicionarPensamentoNaLista)
+            if (pensamentos.length === 0){
+                listaPensamentos.innerHTML = `
+                <div class="mensagem-vazia">
+                    <p>Nada por aqui ainda, que tal compartilhar alguma ideia?</p>
+                   
+                    <img src="assets/imagens/lista-vazia.png" alt="Nenhum pensamento disponível">
+                </div> 
+                `
+            } else {
+                pensamentos.forEach(ui.adicionarPensamentoNaLista)
+            }
         } catch {
             alert('Erro ao renderizar pensamentos')
         }
