@@ -55,7 +55,10 @@ const ui = {
 
         const botaoEditar = document.createElement('button')
         botaoEditar.classList.add('botao-editar')
-        botaoEditar.onclick = () => ui.preencherFormulario(pensamento.id)
+        botaoEditar.onclick = () => {
+            ui.preencherFormulario(pensamento.id)
+            document.getElementById('botao-salvar').textContent = 'Salvar'
+            }
 
         const botaoExcluir = document.createElement('button')
         botaoExcluir.classList.add('botao-excluir')

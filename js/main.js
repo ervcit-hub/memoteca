@@ -19,6 +19,7 @@ async function manipulaSubmissaoFormulario(event) {
     try {
         if(id) {
         await api.editarPensamento({id, conteudo, autoria})
+        document.getElementById('botao-salvar').textContent = 'Adicionar'
         } else {
         await api.salvarPensamento({ conteudo, autoria})
         }
@@ -30,4 +31,5 @@ async function manipulaSubmissaoFormulario(event) {
 
 function manipularCancelamento() {
     ui.limparFormulario()        
+    document.getElementById('botao-salvar').textContent = 'Adicionar'    
     }
